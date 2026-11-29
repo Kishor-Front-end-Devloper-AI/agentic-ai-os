@@ -122,17 +122,16 @@ def test_e2e_prompt_execution(aos_url: str) -> None:
 
         cmd_input = page.locator('input[aria-label="AOS Command Prompt"]')
         cmd_input.fill(prompt)
-        cmd_input.press("Enter")
+        cmd_input.blur()
         page.get_by_role("button", name="Execute").click()
 
-        page.wait_for_selector("text=[COMPLETE]", timeout=90000)
+        page.wait_for_selector("text=[COMPLETE]", timeout=120000)
         exceptions = page.locator('[data-testid="stException"]').count()
         assert exceptions == 0, f"Found {exceptions} Streamlit exception banner(s) after execution."
 
+        page.wait_for_selector("text=test_chart.png", timeout=20000)
         if not os.getenv("AOS_APP_URL"):
             assert chart_path.exists(), "Expected workspace/test_chart.png to be generated."
             assert chart_path.stat().st_size > 1000, "Generated test_chart.png is unexpectedly small."
-        else:
-            page.wait_for_selector("text=test_chart.png", timeout=15000)
 
         browser.close()

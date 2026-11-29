@@ -66,7 +66,13 @@ In the Top OS Control Strip, switch **LLM Backend** from `gemini` to `ollama`.
 pytest -v
 ```
 
-## Live Deployment
+## Deployment & Verification Status
 
 - **GitHub Repository:** https://github.com/Kishor-Front-end-Devloper-AI/agentic-ai-os
-- **Hugging Face Space Target:** `https://huggingface.co/spaces/Kishuu-K/agentic-ai-os` *(Docker/Streamlit container ready via `Dockerfile`; requires Hugging Face PRO tier for compute Spaces)*
+- **Hugging Face Space (`Kishuu-K/agentic-ai-os`):**
+  - Ready for one-command deployment (`python deploy_hf.py` using `Dockerfile` + `sdk: docker` + `app_port: 7860`).
+  - *Note:* Direct automated creation on `Kishuu-K` currently returns `402 Payment Required` because Hugging Face deprecated the native `streamlit` Space SDK (`400 Bad Request`) and requires a Hugging Face PRO subscription for `docker`/`gradio` compute Spaces.
+- **Verified E2E Suite:** `pytest -v` (`10 passed` including Playwright headless Streamlit + live Gemini `test_chart.png` & `sales_data.csv` generation). To verify against any deployed URL, run:
+  ```bash
+  AOS_APP_URL=https://your-space-url pytest tests/test_live_deployment.py -v
+  ```

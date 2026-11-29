@@ -95,8 +95,13 @@ def extract_json_payload(raw_text: str) -> dict[str, Any]:
 class GeminiBackend:
     """Cloud LLM backend using google-genai SDK with transient fallback."""
 
-    DEFAULT_MODEL = "gemini-3.8-flash"
-    FALLBACK_MODELS = ("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash")
+    DEFAULT_MODEL = "gemini-4-hydrogen"
+    FALLBACK_MODELS = (
+        "gemini-4-hydrogen",
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
+    )
 
     def __init__(self, api_key: Optional[str] = None, model: str = DEFAULT_MODEL) -> None:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY", "")
@@ -108,7 +113,13 @@ class GeminiBackend:
         from google import genai
         from google.genai import types
 
-        client = genai.Client(api_key=self.api_key)
+        client = genai.Client(
+            api_key=self.api_key,
+            http_options=types.HttpOptions(
+                timeout=45000,
+                retry_options=types.HttpRetryOptions(attempts=1),
+            ),
+        )
         prompt_parts = []
         for msg in messages:
             role = msg["role"].upper()
@@ -132,7 +143,10 @@ class GeminiBackend:
             except Exception as exc:
                 last_exc = exc
                 msg = str(exc).upper()
-                if any(code in msg for code in ("404", "429", "503", "UNAVAILABLE", "NOT_FOUND")):
+                if any(
+                    code in msg
+                    for code in ("404", "429", "503", "504", "UNAVAILABLE", "NOT_FOUND", "DEADLINE", "TIMEOUT")
+                ):
                     continue
                 raise
         raise RuntimeError(f"All Gemini candidate models failed: {last_exc}")

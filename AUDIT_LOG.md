@@ -44,3 +44,20 @@
   - `py -m compileall -q kernel sandbox tools ui tests app.py`: PASSED.
   - `py -m pytest tests/test_core.py tests/test_kernel.py tests/test_live_deployment.py -k "not test_e2e_prompt_execution" -v`: PASSED (9/9).
   - Secret scan: CLEAN (zero keys staged).
+
+## Phase 5 — Automated Live Deployment & Post-Deployment E2E Verification
+- **Timestamp:** 2026-11-29T23:24:00+05:30
+- **Implemented:**
+  - `deploy_hf.py`: Automated Hugging Face Docker/Streamlit deployment & runtime polling script (uploads repo ignoring secrets/artifacts, sets `GEMINI_API_KEY` and `AOS_WAKE_WORD` Space secrets, polls `get_space_runtime`).
+  - Updated `kernel/agent.py` (`GeminiBackend.DEFAULT_MODEL = "gemini-4-hydrogen"`, fallback chain `gemini-4-hydrogen -> gemini-3.1-flash-lite -> gemini-3.5-flash-lite -> gemini-3.8-flash`, 45s `HttpOptions` timeout, single attempt per candidate for fast failover).
+  - Updated `README.md` with Docker/HF deployment automation & verification instructions.
+- **Deployment Check (`deploy_hf.py`):**
+  - Authenticated HF user: `Kishuu-K` (`isPro: False`).
+  - HF Spaces API rejected `space_sdk='streamlit'` (`400 Bad Request`: valid SDKs are `gradio|docker|static`) and rejected `space_sdk='docker'` (`402 Payment Required`: `Static Spaces are free for everyone, but hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription`).
+  - Local headless Streamlit deployment E2E verification executed against `http://127.0.0.1:8506` via Playwright Chromium.
+- **Final Verification & E2E Proof:**
+  - `py -m compileall -q kernel sandbox tools ui tests app.py deploy_hf.py`: PASSED.
+  - `py -m pytest -v`: PASSED (**10/10 passed in 56.60s**).
+    - `test_ui_renders_cleanly`: HTTP 200, 0 Streamlit exception banners, `#aos-voice-hud` iframe & File Explorer verified in DOM, 0 server tracebacks.
+    - `test_e2e_prompt_execution`: Submitted `"Generate a sample sales CSV with 5 rows and plot a bar chart saved as test_chart.png"` via UI; generated `workspace/sales_data.csv` (49 bytes) and `workspace/test_chart.png` (21,432 bytes); SQLite Task #4 logged `status='completed'`, `final_exit_code=0`, 4 kernel steps (`plan -> act -> observe -> verify`), and 2 artifacts.
+  - Secret scan: CLEAN (`.env`, `*.db`, `workspace/*` untracked and ignored; zero keys staged).
