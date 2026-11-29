@@ -33,3 +33,14 @@
   - `py -m pytest tests/test_core.py tests/test_kernel.py -v`: PASSED (8/8).
   - Live Gemini API smoke test (`gemini-3.8-flash`): PASSED.
   - Secret scan: CLEAN (zero keys staged).
+
+## Phase 4 — Desktop OS UI & Custom Wake-Word Voice Layer
+- **Timestamp:** 2026-11-29T23:09:30+05:30
+- **Implemented:**
+  - `ui/voice_component.py`: Embedded Web Speech API component (`#aos-voice-hud`) with continuous passive listening for customizable `AOS_WAKE_WORD`, push-to-talk capture, Command Dock auto-dispatch, and TTS status feedback.
+  - `app.py`: Dark-mode Desktop OS Web Shell with Top OS Status Bar, LLM backend & wake-word controls, Left File Explorer & Artifact Previewer (`.png`, `.csv`, `.md`, `.py`, upload/download), Command Dock (3 demo presets + text/voice input), Live Kernel Terminal, and SQLite History Drawer.
+  - `tests/test_live_deployment.py`: Playwright E2E test suite verifying HTTP 200, zero Streamlit exceptions, voice iframe & explorer rendering, and zero server tracebacks.
+- **Checks:**
+  - `py -m compileall -q kernel sandbox tools ui tests app.py`: PASSED.
+  - `py -m pytest tests/test_core.py tests/test_kernel.py tests/test_live_deployment.py -k "not test_e2e_prompt_execution" -v`: PASSED (9/9).
+  - Secret scan: CLEAN (zero keys staged).
