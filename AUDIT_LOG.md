@@ -22,3 +22,14 @@
   - `py -m compileall -q kernel sandbox tools ui tests`: PASSED.
   - `py -m pytest tests/test_core.py -v`: PASSED (5/5).
   - Secret scan: CLEAN (no `.env` or keys staged).
+
+## Phase 3 — Self-Healing Agentic Kernel
+- **Timestamp:** 2026-11-29T23:01:00+05:30
+- **Implemented:**
+  - `kernel/agent.py`: `AgenticKernel` (`Plan -> Act -> Observe -> Self-Heal -> Verify`), `GeminiBackend` (`gemini-3.8-flash` default with transient 404/429/503 fallback chain), `OllamaBackend` (local offline HTTP `/api/chat`), `KernelEvent` stream, and 3-retry self-healing loop feeding `stderr` back to the LLM.
+  - `tests/test_kernel.py`: Unit tests verifying self-healing recovery from `ZeroDivisionError`, 3-retry exhaustion handling, and Ollama request payload formatting.
+- **Checks:**
+  - `py -m compileall -q kernel sandbox tools ui tests`: PASSED.
+  - `py -m pytest tests/test_core.py tests/test_kernel.py -v`: PASSED (8/8).
+  - Live Gemini API smoke test (`gemini-3.8-flash`): PASSED.
+  - Secret scan: CLEAN (zero keys staged).
