@@ -61,3 +61,15 @@
     - `test_ui_renders_cleanly`: HTTP 200, 0 Streamlit exception banners, `#aos-voice-hud` iframe & File Explorer verified in DOM, 0 server tracebacks.
     - `test_e2e_prompt_execution`: Submitted `"Generate a sample sales CSV with 5 rows and plot a bar chart saved as test_chart.png"` via UI; generated `workspace/sales_data.csv` (49 bytes) and `workspace/test_chart.png` (21,432 bytes); SQLite Task #4 logged `status='completed'`, `final_exit_code=0`, 4 kernel steps (`plan -> act -> observe -> verify`), and 2 artifacts.
   - Secret scan: CLEAN (`.env`, `*.db`, `workspace/*` untracked and ignored; zero keys staged).
+
+## Phase 6 — Neural-Glass Multi-Page UI Redesign
+- **Timestamp:** 2026-11-30T13:27:30+05:30
+- **Implemented:**
+  - `ui/theme.py` & `ui/shared.py`: Global Neural-Glass CSS design system (`Space Grotesk` + `Inter` + `JetBrains Mono`), shared OS header, sidebar live telemetry, kernel timeline cards, and rich artifact previewer.
+  - `app.py`: Refactored to a 5-page `st.navigation` router (`Command Center`, `Workspace & Files`, `Task History`, `Tools & Sandbox`, `System Settings`).
+  - `views/command_center.py`, `views/workspace_files.py`, `views/history_telemetry.py`, `views/tools_sandbox.py`, `views/settings.py`: Dedicated pages for kernel command execution, file management & inline editing, SQLite task trace inspection & replay, interactive sandbox/web tools, and LLM/voice/sandbox settings.
+  - Updated `ui/voice_component.py` styling and `tests/test_live_deployment.py` to test navigation across all 5 pages.
+- **Checks:**
+  - `py -m compileall -q kernel sandbox tools ui views tests app.py deploy_hf.py`: PASSED.
+  - `py -m pytest -v`: PASSED (**10/10 passed in 83.41s**), verifying all 5 multipage views render cleanly with zero exceptions/tracebacks plus live E2E chart generation.
+  - Secret scan: CLEAN (zero keys staged).

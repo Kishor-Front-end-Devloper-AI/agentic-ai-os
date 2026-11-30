@@ -37,7 +37,12 @@ flowchart TD
 - **Contained Python Sandbox (`sandbox/executor.py`):** Isolates script execution inside `workspace/` with a strict 20-second timeout, path-traversal containment, dangerous-command pattern filtering, headless `MPLBACKEND=Agg`, and full `stdout`/`stderr`/`exit_code` capture.
 - **SQLite Persistent Memory (`kernel/memory.py`):** Logs all tasks, kernel steps, exit codes, and generated artifacts in `aos_memory.db` for the History Drawer.
 - **Browser-Native Voice I/O (`ui/voice_component.py`):** Continuous Web Speech API passive wake-word listener (customizable, default `"Hey rama"`), push-to-talk capture, and spoken TTS status feedback on completion.
-- **Desktop OS Web Shell (`app.py`):** Dark-mode workspace with Top OS Status Bar, Live File Explorer & Artifact Previewer (`.png`, `.csv`, `.md`, `.py`, upload & download), Command Dock with 3 one-click demo presets, Live Kernel Terminal, and SQLite History Drawer.
+- **Multi-Page Neural-Glass OS Shell (`app.py`, `ui/`, `views/`):** Five dedicated OS workspaces routed via `st.navigation`:
+  1. **Command Center (`views/command_center.py`):** Voice HUD, preset launchpad, command dock, live Kernel execution stream, and quick artifact inspector.
+  2. **Workspace & Files (`views/workspace_files.py`):** Contained file manager with search/type filters, upload/download, `.png`/`.csv`/`.md`/`.py` previewer, and inline text editor.
+  3. **Task History (`views/history_telemetry.py`):** SQLite KPIs, filterable task history, step-by-step execution trace inspector, and one-click task replay.
+  4. **Tools & Sandbox (`views/tools_sandbox.py`):** Direct Python sandbox REPL, DuckDuckGo web search & webpage extractor tester, and OS tool registry browser.
+  5. **System Settings (`views/settings.py`):** Gemini / Ollama backend switcher with live connection probe, Voice Wake-Word Studio, and sandbox timeout & cleanup controls.
 
 ## Setup & Usage
 
@@ -58,7 +63,7 @@ streamlit run app.py
 ollama pull qwen2.5-coder:7b
 ollama serve
 ```
-In the Top OS Control Strip, switch **LLM Backend** from `gemini` to `ollama`.
+In **System Settings**, switch **Active Provider** from `gemini` to `ollama`.
 
 ### 3. Running Tests
 

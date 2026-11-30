@@ -1,4 +1,4 @@
-"""Playwright E2E verification for AOS (local headless or live deployment URL)."""
+"""Playwright E2E verification for the multi-page AOS Neural Shell."""
 
 from __future__ import annotations
 
@@ -80,17 +80,16 @@ def test_ui_renders_cleanly(aos_url: str) -> None:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.goto(aos_url, wait_until="domcontentloaded", timeout=45000)
-        page.wait_for_selector("text=AOS // Agentic Operating System", timeout=25000)
-        page.wait_for_selector("text=File Explorer & Artifacts", timeout=15000)
-        page.wait_for_selector("text=Command Dock & Voice I/O", timeout=15000)
 
-        exceptions = page.locator('[data-testid="stException"]').count()
-        assert exceptions == 0, f"Found {exceptions} Streamlit exception banner(s)."
+        # Page 1: Command Center
+        page.wait_for_selector("text=AOS // Command Center", timeout=25000)
+        assert page.locator('[data-testid="stException"]').count() == 0
 
         body_text = page.locator("body").inner_text().upper()
+        assert "VOICE I/O & COMMAND DOCK" in body_text
         assert "LIVE KERNEL TERMINAL" in body_text
+        assert "QUICK ARTIFACT INSPECTOR" in body_text
 
-        # Wait briefly for embedded components.html iframe to render
         voice_found = False
         for _ in range(20):
             for frame in page.frames:
@@ -103,8 +102,23 @@ def test_ui_renders_cleanly(aos_url: str) -> None:
             if voice_found:
                 break
             time.sleep(0.3)
+        assert voice_found, "Voice component (#aos-voice-hud) was not found on Command Center."
 
-        assert voice_found, "Voice component (#aos-voice-hud) was not found in rendered DOM."
+        # Navigate across all remaining multipage views in the sidebar
+        nav_targets = [
+            ("Workspace & Files", "AOS // Workspace & Files"),
+            ("Task History", "AOS // Task History & Telemetry"),
+            ("Tools & Sandbox", "AOS // Tools & Sandbox"),
+            ("System Settings", "AOS // System Settings"),
+            ("Command Center", "AOS // Command Center"),
+        ]
+        for nav_label, expected_heading in nav_targets:
+            sidebar = page.locator('[data-testid="stSidebar"]')
+            sidebar.get_by_text(nav_label, exact=False).first.click()
+            page.wait_for_selector(f"text={expected_heading}", timeout=15000)
+            exceptions = page.locator('[data-testid="stException"]').count()
+            assert exceptions == 0, f"Found {exceptions} exception(s) on page {nav_label}."
+
         browser.close()
 
 

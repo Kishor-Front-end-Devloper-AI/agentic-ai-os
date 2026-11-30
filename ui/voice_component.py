@@ -37,16 +37,17 @@ def render_voice_component(
           align-items: center;
           justify-content: space-between;
           gap: 10px;
-          padding: 8px 12px;
-          border-radius: 10px;
-          background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.85));
-          border: 1px solid rgba(56, 189, 248, 0.28);
+          padding: 9px 14px;
+          border-radius: 12px;
+          background: linear-gradient(135deg, rgba(14, 19, 30, 0.95), rgba(22, 30, 48, 0.88));
+          border: 1px solid rgba(34, 211, 238, 0.28);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
           font-size: 12.5px;
         }}
         .hud-left {{
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: 9px;
           min-width: 0;
         }}
         .pulse-dot {{
@@ -57,13 +58,13 @@ def render_voice_component(
           flex-shrink: 0;
         }}
         .pulse-dot.active {{
-          background: #10b981;
-          box-shadow: 0 0 8px #10b981;
+          background: #34d399;
+          box-shadow: 0 0 10px #34d399;
           animation: pulse 1.5s infinite;
         }}
         .pulse-dot.capturing {{
-          background: #38bdf8;
-          box-shadow: 0 0 10px #38bdf8;
+          background: #22d3ee;
+          box-shadow: 0 0 12px #22d3ee;
         }}
         @keyframes pulse {{
           0% {{ transform: scale(1); opacity: 1; }}
@@ -71,10 +72,10 @@ def render_voice_component(
           100% {{ transform: scale(1); opacity: 1; }}
         }}
         .wake-pill {{
-          background: rgba(56, 189, 248, 0.14);
-          color: #7dd3fc;
-          border: 1px solid rgba(56, 189, 248, 0.3);
-          padding: 2px 8px;
+          background: rgba(34, 211, 238, 0.12);
+          color: #67e8f9;
+          border: 1px solid rgba(34, 211, 238, 0.32);
+          padding: 2px 9px;
           border-radius: 999px;
           font-family: monospace;
           font-size: 11px;
@@ -92,18 +93,19 @@ def render_voice_component(
           flex-shrink: 0;
         }}
         button.hud-btn {{
-          background: rgba(30, 41, 59, 0.9);
-          color: #e2e8f0;
-          border: 1px solid rgba(148, 163, 184, 0.3);
-          border-radius: 7px;
-          padding: 4px 10px;
+          background: rgba(30, 41, 59, 0.92);
+          color: #f1f5f9;
+          border: 1px solid rgba(148, 163, 184, 0.28);
+          border-radius: 8px;
+          padding: 5px 11px;
           font-size: 11.5px;
+          font-weight: 600;
           cursor: pointer;
           transition: all 0.15s ease;
         }}
         button.hud-btn:hover {{
-          border-color: #38bdf8;
-          color: #7dd3fc;
+          border-color: #22d3ee;
+          color: #67e8f9;
         }}
       </style>
     </head>
@@ -259,11 +261,11 @@ def render_voice_component(
           if (listeningEnabled) {{
             startRecognition(false);
           }} else {{
-            setStatus("Voice ready (toggle ON for passive wake word)", "");
+            setStatus("Voice ready (enable in Settings for passive wake word)", "");
           }}
         }})();
       </script>
     </body>
     </html>
     """
-    components.html(component_html, height=58)
+    components.html(component_html, height=60)
