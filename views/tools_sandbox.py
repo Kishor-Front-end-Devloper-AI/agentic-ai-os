@@ -1,4 +1,4 @@
-"""Page 4: Tools & Sandbox — Interactive Tool Registry, Python Sandbox & Web Tools."""
+"""Page 4: Quick Tools — Easy Web Search, Webpage Reader & Direct Python Runner."""
 
 from __future__ import annotations
 
@@ -15,44 +15,16 @@ def render() -> None:
     registry, memory = init_os_state()
     render_sidebar_telemetry(registry, memory)
     render_os_header(
-        "AOS // Tools & Sandbox",
-        "Direct Contained Python Sandbox & Modular OS Tool Playground",
+        "Quick Tools",
+        "Run standalone web searches, read any webpage cleanly, or test Python snippets",
     )
 
-    tab_py, tab_web, tab_reg = st.tabs(["Python Sandbox Runner", "Web Search & Fetch", "Registered OS Tools"])
-
-    with tab_py:
-        st.markdown('<div class="aos-section-label">Contained Python REPL (workspace/)</div>', unsafe_allow_html=True)
-        sample_code = (
-            "import platform, sys\n"
-            "from pathlib import Path\n\n"
-            "print('Python:', sys.version.split()[0])\n"
-            "print('CWD:', Path.cwd())\n"
-        )
-        code_input = st.text_area("Python Code", value=sample_code, height=220, key="sandbox_code_area")
-        filename_opt = st.text_input("Optional script filename inside workspace/", placeholder="e.g. quick_test.py")
-
-        if st.button("Run in Sandbox", type="primary"):
-            res = registry.run_python(
-                code=code_input,
-                filename=filename_opt.strip() or None,
-                timeout=int(st.session_state["sandbox_timeout"]),
-            )
-            m1, m2, m3 = st.columns(3)
-            m1.metric("Exit Code", res["exit_code"])
-            m2.metric("Duration", f"{res['duration_ms']} ms")
-            m3.metric("Blocked / Timed Out", f"{res['blocked']} / {res['timed_out']}")
-            if res["stdout"]:
-                st.markdown("**STDOUT**")
-                st.code(res["stdout"], language="text")
-            if res["stderr"]:
-                st.markdown("**STDERR**")
-                st.error(res["stderr"])
+    tab_web, tab_py, tab_about = st.tabs(["🌐 Web Search & Reader", "🐍 Run Python Snippet", "🧩 Built-in Capabilities"])
 
     with tab_web:
-        st.markdown('<div class="aos-section-label">DuckDuckGo Web Search</div>', unsafe_allow_html=True)
-        q = st.text_input("Search Query", placeholder="e.g. Python 3.15 release notes")
-        if st.button("Search Web") and q.strip():
+        st.markdown('<div class="aos-section-heading">Search the Web</div>', unsafe_allow_html=True)
+        q = st.text_input("What do you want to search?", placeholder="e.g. Latest renewable energy statistics 2026")
+        if st.button("Search Now", type="primary") and q.strip():
             out = registry.web_search(q.strip(), max_results=5)
             if out.get("ok"):
                 for item in out.get("results", []):
@@ -61,26 +33,59 @@ def render() -> None:
                 st.error(out.get("error", "Search failed"))
 
         st.divider()
-        st.markdown('<div class="aos-section-label">Webpage Text Extractor</div>', unsafe_allow_html=True)
-        url = st.text_input("URL (http/https)", placeholder="https://example.com")
-        if st.button("Fetch Webpage") and url.strip():
+        st.markdown('<div class="aos-section-heading">Extract Clean Text from Any Webpage</div>', unsafe_allow_html=True)
+        url = st.text_input("Paste a website link", placeholder="https://example.com")
+        if st.button("Read Webpage") and url.strip():
             page = registry.fetch_webpage(url.strip())
             if page.get("ok"):
                 st.subheader(page.get("title") or url)
-                st.code(page.get("content", ""), language="text")
+                st.text_area("Extracted Page Text", value=page.get("content", ""), height=260)
             else:
-                st.error(page.get("error", "Fetch failed"))
+                st.error(page.get("error", "Could not load that webpage"))
 
-    with tab_reg:
-        st.markdown('<div class="aos-section-label">AOS Tool Registry Schema</div>', unsafe_allow_html=True)
+    with tab_py:
+        st.markdown('<div class="aos-section-heading">Safe Python Runner</div>', unsafe_allow_html=True)
+        st.caption("Code runs safely inside your `workspace/` folder with a built-in time limit.")
+        sample_code = (
+            "from datetime import datetime\n"
+            "print('Hello from AOS! Current time:', datetime.now().strftime('%H:%M:%S'))\n"
+        )
+        code_input = st.text_area("Python Code", value=sample_code, height=200, key="sandbox_code_area")
+        filename_opt = st.text_input("Optional file name to save as", placeholder="e.g. my_script.py")
+
+        if st.button("Run Code", type="primary"):
+            res = registry.run_python(
+                code=code_input,
+                filename=filename_opt.strip() or None,
+                timeout=int(st.session_state["sandbox_timeout"]),
+            )
+            c1, c2 = st.columns(2)
+            c1.metric("Status", "Success" if res["exit_code"] == 0 else f"Error ({res['exit_code']})")
+            c2.metric("Run Time", f"{res['duration_ms']} ms")
+            if res["stdout"]:
+                st.markdown("**Output**")
+                st.code(res["stdout"], language="text")
+            if res["stderr"]:
+                st.markdown("**Error Details**")
+                st.error(res["stderr"])
+
+    with tab_about:
+        st.markdown('<div class="aos-section-heading">What the Assistant Can Do For You</div>', unsafe_allow_html=True)
+        friendly_descriptions = {
+            "run_python": ("📊 Calculations, Charts & Data", "Writes and executes Python scripts safely inside workspace/ to crunch numbers, build CSVs, and create PNG charts."),
+            "read_file": ("📖 Read Your Files", "Opens spreadsheets, notes, or scripts stored in your workspace folder."),
+            "write_file": ("✍️ Create & Save Files", "Saves summaries, reports, and data files directly into workspace/."),
+            "list_workspace": ("📁 Check Saved Files", "Lists all files currently available in your workspace folder."),
+            "web_search": ("🔍 Search the Internet", "Finds up-to-date information using DuckDuckGo."),
+            "fetch_webpage": ("🌐 Read Articles & Pages", "Extracts readable text from any public webpage link."),
+        }
         for tool in registry.list_tools():
+            title, desc = friendly_descriptions.get(tool["name"], (tool["name"], tool["description"]))
             st.markdown(
                 f"""
-                <div class="aos-glass-card">
-                  <div style="font-family:'JetBrains Mono',monospace;color:#22d3ee;font-weight:700;">
-                    {tool['name']}({tool['args']})
-                  </div>
-                  <div style="color:#cbd5e1;font-size:0.9rem;margin-top:4px;">{tool['description']}</div>
+                <div class="aos-card">
+                  <div style="font-weight:700;color:#4f46e5;font-size:0.96rem;">{title}</div>
+                  <div style="color:#475569;font-size:0.88rem;margin-top:4px;">{desc}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,

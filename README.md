@@ -37,12 +37,12 @@ flowchart TD
 - **Contained Python Sandbox (`sandbox/executor.py`):** Isolates script execution inside `workspace/` with a strict 20-second timeout, path-traversal containment, dangerous-command pattern filtering, headless `MPLBACKEND=Agg`, and full `stdout`/`stderr`/`exit_code` capture.
 - **SQLite Persistent Memory (`kernel/memory.py`):** Logs all tasks, kernel steps, exit codes, and generated artifacts in `aos_memory.db` for the History Drawer.
 - **Browser-Native Voice I/O (`ui/voice_component.py`):** Continuous Web Speech API passive wake-word listener (customizable, default `"Hey rama"`), push-to-talk capture, and spoken TTS status feedback on completion.
-- **Multi-Page Neural-Glass OS Shell (`app.py`, `ui/`, `views/`):** Five dedicated OS workspaces routed via `st.navigation`:
-  1. **Command Center (`views/command_center.py`):** Voice HUD, preset launchpad, command dock, live Kernel execution stream, and quick artifact inspector.
-  2. **Workspace & Files (`views/workspace_files.py`):** Contained file manager with search/type filters, upload/download, `.png`/`.csv`/`.md`/`.py` previewer, and inline text editor.
-  3. **Task History (`views/history_telemetry.py`):** SQLite KPIs, filterable task history, step-by-step execution trace inspector, and one-click task replay.
-  4. **Tools & Sandbox (`views/tools_sandbox.py`):** Direct Python sandbox REPL, DuckDuckGo web search & webpage extractor tester, and OS tool registry browser.
-  5. **System Settings (`views/settings.py`):** Gemini / Ollama backend switcher with live connection probe, Voice Wake-Word Studio, and sandbox timeout & cleanup controls.
+- **Friendly Multi-Page Workspace (`app.py`, `.streamlit/config.toml`, `ui/`, `views/`):** Light, approachable SaaS-style workspace routed via `st.navigation` with plain-English guidance and optional technical code view:
+  1. **Home & Assistant (`views/command_center.py`):** 3-step Quick Start guide, voice bar, starter examples, plain-English task feed, and integrated file upload + result preview.
+  2. **My Files (`views/workspace_files.py`):** Simple file browser with upload, type/name filters, preview/download, delete, and inline text editor.
+  3. **Past Tasks (`views/history_telemetry.py`):** Summary KPIs, searchable task history, plain-English step logs, and one-click task re-run.
+  4. **Quick Tools (`views/tools_sandbox.py`):** Standalone web search, clean webpage text extractor, safe Python snippet runner, and capability overview.
+  5. **Settings & Voice (`views/settings.py`):** Cloud AI (Gemini) vs. Offline AI (Ollama) switcher, voice wake-phrase customizer, TTS test, and temporary file cleanup.
 
 ## Setup & Usage
 
@@ -63,7 +63,7 @@ streamlit run app.py
 ollama pull qwen2.5-coder:7b
 ollama serve
 ```
-In **System Settings**, switch **Active Provider** from `gemini` to `ollama`.
+In **Settings & Voice**, choose **Offline AI (Local Ollama)** under **AI Mode**.
 
 ### 3. Running Tests
 

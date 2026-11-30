@@ -1,4 +1,4 @@
-"""Embedded Web Speech API (STT + Wake Word + TTS) component for AOS."""
+"""Embedded Web Speech API (Voice Wake Word + Speak + Spoken Feedback) widget."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ def render_voice_component(
     tts_message: str = "",
     tts_nonce: int = 0,
 ) -> None:
-    """Render the continuous wake-word listener and TTS feedback widget."""
+    """Render a friendly, light-themed voice assistant bar."""
     safe_wake_word = json.dumps(wake_word.strip() or "Hey rama")
     safe_tts = json.dumps(tts_message.strip())
     enabled_js = "true" if listening_enabled else "false"
@@ -30,19 +30,19 @@ def render_voice_component(
           margin: 0;
           padding: 0;
           background: transparent;
-          color: #e2e8f0;
+          color: #0f172a;
         }}
         #aos-voice-hud {{
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 10px;
-          padding: 9px 14px;
+          padding: 10px 14px;
           border-radius: 12px;
-          background: linear-gradient(135deg, rgba(14, 19, 30, 0.95), rgba(22, 30, 48, 0.88));
-          border: 1px solid rgba(34, 211, 238, 0.28);
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-          font-size: 12.5px;
+          background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+          border: 1px solid #c7d2fe;
+          box-shadow: 0 3px 10px rgba(79, 70, 229, 0.08);
+          font-size: 13px;
         }}
         .hud-left {{
           display: flex;
@@ -54,17 +54,17 @@ def render_voice_component(
           width: 9px;
           height: 9px;
           border-radius: 50%;
-          background: #64748b;
+          background: #94a3b8;
           flex-shrink: 0;
         }}
         .pulse-dot.active {{
-          background: #34d399;
-          box-shadow: 0 0 10px #34d399;
+          background: #10b981;
+          box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
           animation: pulse 1.5s infinite;
         }}
         .pulse-dot.capturing {{
-          background: #22d3ee;
-          box-shadow: 0 0 12px #22d3ee;
+          background: #4f46e5;
+          box-shadow: 0 0 10px rgba(79, 70, 229, 0.65);
         }}
         @keyframes pulse {{
           0% {{ transform: scale(1); opacity: 1; }}
@@ -72,17 +72,17 @@ def render_voice_component(
           100% {{ transform: scale(1); opacity: 1; }}
         }}
         .wake-pill {{
-          background: rgba(34, 211, 238, 0.12);
-          color: #67e8f9;
-          border: 1px solid rgba(34, 211, 238, 0.32);
-          padding: 2px 9px;
+          background: #e0e7ff;
+          color: #3730a3;
+          border: 1px solid #c7d2fe;
+          padding: 3px 9px;
           border-radius: 999px;
-          font-family: monospace;
-          font-size: 11px;
+          font-weight: 600;
+          font-size: 11.5px;
           white-space: nowrap;
         }}
         #voice-status {{
-          color: #94a3b8;
+          color: #475569;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -93,19 +93,24 @@ def render_voice_component(
           flex-shrink: 0;
         }}
         button.hud-btn {{
-          background: rgba(30, 41, 59, 0.92);
-          color: #f1f5f9;
-          border: 1px solid rgba(148, 163, 184, 0.28);
+          background: #4f46e5;
+          color: #ffffff;
+          border: 1px solid #4338ca;
           border-radius: 8px;
-          padding: 5px 11px;
-          font-size: 11.5px;
+          padding: 6px 12px;
+          font-size: 12px;
           font-weight: 600;
           cursor: pointer;
-          transition: all 0.15s ease;
+          transition: background 0.15s ease;
         }}
         button.hud-btn:hover {{
-          border-color: #22d3ee;
-          color: #67e8f9;
+          background: #4338ca;
+        }}
+        button.hud-btn:disabled {{
+          background: #cbd5e1;
+          border-color: #cbd5e1;
+          color: #64748b;
+          cursor: not-allowed;
         }}
       </style>
     </head>
@@ -113,11 +118,11 @@ def render_voice_component(
       <div id="aos-voice-hud" data-wake-word="{wake_display}">
         <div class="hud-left">
           <span id="voice-dot" class="pulse-dot"></span>
-          <span class="wake-pill">Wake: "{wake_display}"</span>
-          <span id="voice-status">Voice idle</span>
+          <span class="wake-pill">Say "{wake_display}"</span>
+          <span id="voice-status">Click Speak or turn on hands-free listening in Settings</span>
         </div>
         <div class="hud-actions">
-          <button id="ptt-btn" class="hud-btn" type="button">Mic Push-to-Talk</button>
+          <button id="ptt-btn" class="hud-btn" type="button">🎙️ Speak Task</button>
         </div>
       </div>
 
@@ -168,12 +173,12 @@ def render_voice_component(
                 input.dispatchEvent(new Event("change", {{ bubbles: true }}));
                 setTimeout(() => {{
                   const buttons = Array.from(doc.querySelectorAll("button"));
-                  const runBtn = buttons.find((b) => b.innerText.includes("Execute"));
+                  const runBtn = buttons.find((b) => b.innerText.includes("Run Task") || b.innerText.includes("Execute"));
                   if (runBtn) runBtn.click();
                 }}, 180);
               }}
             }} catch (err) {{
-              setStatus("Captured: " + commandText, "capturing");
+              setStatus("Heard: " + commandText, "capturing");
             }}
           }}
 
@@ -183,7 +188,7 @@ def render_voice_component(
 
           const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
           if (!SpeechRecognition) {{
-            setStatus("Web Speech API unavailable in this browser", "");
+            setStatus("Voice input works in Chrome or Edge browsers", "");
             pttBtn.disabled = true;
             return;
           }}
@@ -202,9 +207,9 @@ def render_voice_component(
 
             recognition.onstart = () => {{
               if (singleShot || captureNext) {{
-                setStatus("Listening for command...", "capturing");
+                setStatus("Listening... speak your request now", "capturing");
               }} else {{
-                setStatus('Passive wake listener active ("' + wakeWord + '")', "active");
+                setStatus('Listening for "' + wakeWord + '"...', "active");
               }}
             }};
 
@@ -216,7 +221,7 @@ def render_voice_component(
 
               if (singleShot || captureNext) {{
                 captureNext = false;
-                setStatus("Command captured: " + transcript, "capturing");
+                setStatus("Running: " + transcript, "capturing");
                 dispatchToCommandDock(transcript);
                 return;
               }}
@@ -225,31 +230,31 @@ def render_voice_component(
               if (idx !== -1) {{
                 const remainder = transcript.slice(idx + wakeWord.length).replace(/^[,:\\s]+/, "").trim();
                 if (remainder.length > 1) {{
-                  setStatus("Wake word matched -> " + remainder, "capturing");
+                  setStatus("Heard command: " + remainder, "capturing");
                   dispatchToCommandDock(remainder);
                 }} else {{
                   captureNext = true;
-                  setStatus("Wake word heard! Speak your command...", "capturing");
+                  setStatus("Yes! Speak your task now...", "capturing");
                 }}
               }}
             }};
 
             recognition.onerror = (e) => {{
-              setStatus("Mic notice: " + (e.error || "blocked"), "");
+              setStatus("Microphone notice: " + (e.error || "please allow mic access"), "");
             }};
 
             recognition.onend = () => {{
               if (listeningEnabled && !singleShot) {{
                 setTimeout(() => startRecognition(false), 350);
               }} else if (!listeningEnabled) {{
-                setStatus("Voice idle", "");
+                setStatus('Click "Speak Task" anytime to talk', "");
               }}
             }};
 
             try {{
               recognition.start();
             }} catch (e) {{
-              setStatus("Click Mic to grant permission", "");
+              setStatus("Click Speak Task to allow microphone", "");
             }}
           }}
 
@@ -261,11 +266,11 @@ def render_voice_component(
           if (listeningEnabled) {{
             startRecognition(false);
           }} else {{
-            setStatus("Voice ready (enable in Settings for passive wake word)", "");
+            setStatus('Click "Speak Task" or turn on hands-free listening in Settings', "");
           }}
         }})();
       </script>
     </body>
     </html>
     """
-    components.html(component_html, height=60)
+    components.html(component_html, height=62)

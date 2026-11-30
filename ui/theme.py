@@ -1,4 +1,4 @@
-"""Centralized Neural-Glass OS design system and CSS for AOS."""
+"""Bright, approachable SaaS-style Light Theme & Design System for AOS."""
 
 from __future__ import annotations
 
@@ -6,273 +6,297 @@ import streamlit as st
 
 AOS_THEME_CSS = """
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
   :root {
-    --aos-bg: #07090e;
-    --aos-panel: rgba(14, 19, 30, 0.80);
-    --aos-panel-strong: rgba(18, 25, 39, 0.94);
-    --aos-border: rgba(148, 163, 184, 0.14);
-    --aos-border-glow: rgba(34, 211, 238, 0.34);
-    --aos-text: #f1f5f9;
-    --aos-muted: #94a3b8;
-    --aos-cyan: #22d3ee;
-    --aos-mint: #34d399;
-    --aos-violet: #a78bfa;
-    --aos-amber: #fbbf24;
-    --aos-rose: #fb7185;
+    --bg-canvas: #f6f7fb;
+    --bg-card: #ffffff;
+    --bg-soft: #eef2ff;
+    --border-subtle: #e2e8f0;
+    --border-accent: #c7d2fe;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --brand-primary: #4f46e5;
+    --brand-hover: #4338ca;
+    --mint: #059669;
+    --amber: #d97706;
+    --rose: #e11d48;
   }
 
   html, body, [class*="css"] {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text-main);
   }
 
   .stApp {
     background:
-      radial-gradient(900px 520px at 8% -5%, rgba(34, 211, 238, 0.11), transparent 60%),
-      radial-gradient(800px 480px at 92% 4%, rgba(167, 139, 250, 0.10), transparent 60%),
-      radial-gradient(700px 500px at 50% 100%, rgba(16, 185, 129, 0.06), transparent 65%),
-      #07090e;
-    color: var(--aos-text);
+      radial-gradient(900px 420px at 0% 0%, rgba(79, 70, 229, 0.08), transparent 60%),
+      radial-gradient(800px 420px at 100% 0%, rgba(16, 185, 129, 0.07), transparent 55%),
+      #f6f7fb;
+    color: var(--text-main);
   }
 
   header[data-testid="stHeader"] {
-    background: rgba(7, 9, 14, 0.72);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    background: rgba(246, 247, 251, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0b0f18 0%, #07090f 100%);
-    border-right: 1px solid rgba(148, 163, 184, 0.12);
+    background: #ffffff;
+    border-right: 1px solid var(--border-subtle);
   }
 
   .block-container {
-    padding-top: 1.4rem;
-    padding-bottom: 2.2rem;
-    max-width: 1440px;
+    padding-top: 1.3rem;
+    padding-bottom: 2.5rem;
+    max-width: 1380px;
   }
 
-  /* OS Window Header */
-  .aos-os-header {
+  /* Top Hero / Header Banner */
+  .aos-hero-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    padding: 16px 22px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(16, 22, 36, 0.92), rgba(11, 15, 24, 0.88));
-    border: 1px solid var(--aos-border);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    gap: 16px;
+    padding: 18px 24px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
     margin-bottom: 18px;
   }
 
-  .aos-header-left {
+  .aos-brand-wrap {
     display: flex;
     align-items: center;
     gap: 14px;
   }
 
-  .aos-traffic {
+  .aos-logo-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
     display: flex;
-    gap: 7px;
-    padding: 6px 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .aos-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    flex-shrink: 0;
   }
 
   .aos-page-title {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-    font-size: 1.28rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
     line-height: 1.2;
   }
 
   .aos-page-sub {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.76rem;
-    color: var(--aos-muted);
-    margin-top: 2px;
+    font-size: 0.9rem;
+    color: #475569;
+    margin-top: 3px;
   }
 
-  .aos-pill-row {
+  .aos-status-group {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
   }
 
-  .aos-pill {
+  .aos-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 11px;
+    padding: 6px 12px;
     border-radius: 999px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.73rem;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    color: #cbd5e1;
-  }
-
-  .aos-pill.online {
-    border-color: rgba(52, 211, 153, 0.42);
-    background: rgba(16, 185, 129, 0.12);
-    color: #6ee7b7;
-  }
-
-  .aos-pill.accent {
-    border-color: rgba(34, 211, 238, 0.35);
-    background: rgba(34, 211, 238, 0.10);
-    color: #67e8f9;
-  }
-
-  .aos-section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--aos-cyan);
-    margin: 6px 0 10px 0;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #334155;
   }
 
-  .aos-glass-card {
+  .aos-chip.ready {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+  }
+
+  .aos-chip.indigo {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #3730a3;
+  }
+
+  /* Onboarding Guide Strip */
+  .aos-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .aos-guide-step {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
     border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  }
+
+  .aos-step-num {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #4f46e5;
+    background: #eef2ff;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .aos-step-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #0f172a;
+    margin-bottom: 3px;
+  }
+
+  .aos-step-desc {
+    font-size: 0.83rem;
+    color: #475569;
+    line-height: 1.4;
+  }
+
+  .aos-section-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 8px 0 8px 0;
+  }
+
+  .aos-card {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
     padding: 16px 18px;
-    background: var(--aos-panel);
-    border: 1px solid var(--aos-border);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     margin-bottom: 12px;
   }
 
-  .aos-kpi-grid {
+  .aos-kpi-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 12px;
     margin-bottom: 16px;
   }
 
-  .aos-kpi {
-    padding: 14px 16px;
+  .aos-kpi-card {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
     border-radius: 14px;
-    background: linear-gradient(160deg, rgba(17, 24, 39, 0.92), rgba(10, 14, 23, 0.9));
-    border: 1px solid var(--aos-border);
+    padding: 14px 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
   }
 
   .aos-kpi-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--aos-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
   }
 
   .aos-kpi-value {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.55rem;
-    font-weight: 700;
-    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #0f172a;
     margin-top: 4px;
   }
 
-  /* Kernel Step Timeline Cards */
-  .kernel-step {
+  /* Plain-English Activity Cards */
+  .aos-activity-item {
     border-radius: 12px;
-    padding: 11px 15px;
+    padding: 12px 15px;
     margin-bottom: 8px;
-    background: rgba(15, 23, 42, 0.86);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-left: 4px solid var(--aos-cyan);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #4f46e5;
   }
+  .aos-activity-item.plan { border-left-color: #7c3aed; background: #faf8ff; }
+  .aos-activity-item.self_heal { border-left-color: #d97706; background: #fffbeb; }
+  .aos-activity-item.complete, .aos-activity-item.verify { border-left-color: #059669; background: #ecfdf5; }
+  .aos-activity-item.error { border-left-color: #e11d48; background: #fff1f2; }
 
-  .kernel-step.plan { border-left-color: var(--aos-violet); }
-  .kernel-step.self_heal { border-left-color: var(--aos-amber); }
-  .kernel-step.complete, .kernel-step.verify { border-left-color: var(--aos-mint); }
-  .kernel-step.error { border-left-color: var(--aos-rose); }
-
-  .kernel-step-head {
+  .aos-activity-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
     font-weight: 600;
-    color: #e2e8f0;
+    font-size: 0.9rem;
+    color: #0f172a;
   }
 
-  .kernel-step.plan .kernel-step-tag { color: #c4b5fd; }
-  .kernel-step.act .kernel-step-tag, .kernel-step.observe .kernel-step-tag { color: #67e8f9; }
-  .kernel-step.self_heal .kernel-step-tag { color: #fcd34d; }
-  .kernel-step.complete .kernel-step-tag, .kernel-step.verify .kernel-step-tag { color: #6ee7b7; }
-  .kernel-step.error .kernel-step-tag { color: #fda4af; }
-
-  .kernel-exit {
-    font-size: 0.71rem;
-    padding: 2px 8px;
+  .aos-activity-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 2px 9px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.06);
+    color: #334155;
   }
 
-  /* Sidebar brand block */
-  .aos-side-brand {
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: rgba(34, 211, 238, 0.06);
-    border: 1px solid rgba(34, 211, 238, 0.20);
-    margin-bottom: 12px;
+  /* Sidebar brand */
+  .aos-side-card {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+    border: 1px solid #c7d2fe;
+    margin-bottom: 14px;
   }
 
-  .aos-side-brand-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 0.98rem;
-    color: #f8fafc;
+  .aos-side-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #1e1b4b;
   }
 
-  .aos-side-brand-meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.70rem;
-    color: #94a3b8;
+  .aos-side-sub {
+    font-size: 0.78rem;
+    color: #4338ca;
     margin-top: 2px;
   }
 
-  /* Input & button polish */
+  /* Inputs & Buttons */
   .stTextInput > div > div > input,
-  .stTextArea > div > div > textarea,
-  .stSelectbox > div > div {
-    background-color: rgba(15, 23, 42, 0.88) !important;
-    border-color: rgba(148, 163, 184, 0.22) !important;
-    color: #f1f5f9 !important;
-    border-radius: 10px !important;
+  .stTextArea > div > div > textarea {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    border-radius: 12px !important;
   }
 
   .stButton > button {
     border-radius: 10px !important;
     font-weight: 600 !important;
-    transition: transform 0.12s ease, border-color 0.15s ease !important;
-  }
-
-  .stButton > button:hover {
-    transform: translateY(-1px);
   }
 </style>
 """
 
 
 def inject_theme() -> None:
-    """Inject the global Neural-Glass OS theme CSS."""
+    """Inject the global Light SaaS Assistant theme CSS."""
     st.markdown(AOS_THEME_CSS, unsafe_allow_html=True)
