@@ -37,9 +37,13 @@ AOS_THEME_CSS = """
   }
 
   header[data-testid="stHeader"] {
-    background: rgba(246, 247, 251, 0.85);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border-subtle);
+    background: transparent !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+  }
+
+  [data-testid="stAppDeployButton"] {
+    display: none !important;
   }
 
   section[data-testid="stSidebar"] {
@@ -47,10 +51,12 @@ AOS_THEME_CSS = """
     border-right: 1px solid var(--border-subtle);
   }
 
+  div[data-testid="stMainBlockContainer"],
+  .stMainBlockContainer,
   .block-container {
-    padding-top: 1.3rem;
-    padding-bottom: 2.5rem;
-    max-width: 1380px;
+    padding-top: 4.5rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1380px !important;
   }
 
   /* Top Hero / Header Banner */
@@ -65,7 +71,8 @@ AOS_THEME_CSS = """
     background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
     border: 1px solid var(--border-subtle);
     box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
-    margin-bottom: 18px;
+    margin-top: 0.75rem;
+    margin-bottom: 28px;
   }
 
   .aos-brand-wrap {

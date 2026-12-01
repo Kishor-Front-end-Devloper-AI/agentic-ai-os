@@ -53,6 +53,14 @@ _PHASE_LABELS: dict[str, tuple[str, str]] = {
 def init_os_state() -> tuple[ToolRegistry, AOSMemory]:
     """Initialize shared AOS session state, workspace folder, and SQLite memory."""
     WORKSPACE_DIR.mkdir(parents=True, exist_ok=True)
+    # Hydrate environment variables from Streamlit Cloud secrets if present
+    try:
+        for secret_key in ("GEMINI_API_KEY", "AOS_WAKE_WORD", "LLM_PROVIDER", "GEMINI_MODEL"):
+            if not os.getenv(secret_key) and secret_key in st.secrets:
+                os.environ[secret_key] = str(st.secrets[secret_key])
+    except Exception:
+        pass
+
     defaults: dict[str, Any] = {
         "wake_word": os.getenv("AOS_WAKE_WORD", "Hey rama"),
         "voice_listening": False,
